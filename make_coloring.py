@@ -1,4 +1,5 @@
 """Sub-page /christmas-coloring-pages/ : one free sample page (PDF) + paid pack via Polar (BUY2). Also rewrites sitemap with both URLs."""
+from bundle import BUNDLE
 import html, json, os, shutil, glob
 from PIL import Image
 BASE = "https://hoanghoang290393.github.io/cozy-critters-stickers/"
@@ -45,6 +46,7 @@ details{{border-bottom:1px dashed #b9cdbf;padding:.5em 0}}summary{{font-weight:7
 <p><a class="btn" href="{BUY}">Get all {n} pages – $3</a></p></div></div>
 <h2>Every page in the pack</h2><img loading="lazy" src="img/all.jpg" alt="Thumbnails of all {n} Christmas coloring pages" width="{aw}" height="{ah}">
 <h2>Questions</h2>{''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)}
+{BUNDLE}
 <p style="margin-top:1.5em"><a class="btn" href="{BUY}">Get all {n} pages – $3</a> <a class="btn ghost" href="{STICK}">Matching sticker pack →</a></p>
 <footer>Cozy Critters by MacAppKit · Payments by Polar (merchant of record) · No cookies, no tracking.</footer></main>
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.style.cssText="position:sticky;top:0;background:#2F5D46;color:#fff;padding:14px;text-align:center;font-weight:700";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too).";document.body.prepend(b)}}</script>

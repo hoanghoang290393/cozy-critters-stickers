@@ -1,4 +1,5 @@
 """Sales page for the Cozy Critters Christmas Sticker Pack. BUY is filled in after the Polar checkout link exists."""
+from bundle import BUNDLE
 import html, json, os, shutil
 BASE = "https://hoanghoang290393.github.io/cozy-critters-stickers/"
 BUY = os.environ.get("BUY", "#")
@@ -36,6 +37,7 @@ details{{border-bottom:1px dashed #D9BFA3;padding:.5em 0}}summary{{font-weight:7
 <h2>Printable sheet</h2><img loading="lazy" src="img/sheet.jpg" alt="Printable sticker sheet, US Letter" style="max-width:420px">
 <h2>More cozy critters</h2><p>Same characters as <a href="christmas-coloring-pages/">printable coloring pages for kids</a> (one page free), <a href="christmas-gift-tags/">printable gift tags</a> (3 tags free) and <a href="christmas-bingo-printable/">Christmas picture bingo</a> (2 cards free).</p>
 <h2>Questions</h2>{''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)}
+{BUNDLE}
 <p style="margin-top:1.5em"><a class="btn" href="{BUY}">Download the pack – $4</a></p>
 <footer>Cozy Critters by MacAppKit · Payments by Polar (merchant of record) · No cookies, no tracking.</footer></main>
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.style.cssText="position:sticky;top:0;background:#2F5D46;color:#fff;padding:14px;text-align:center;font-weight:700";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too).";document.body.prepend(b)}}</script>
