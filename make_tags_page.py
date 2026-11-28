@@ -45,6 +45,4 @@ details{{border-bottom:1px dashed #e0cfa8;padding:.5em 0}}summary{{font-weight:7
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.style.cssText="position:sticky;top:0;background:#5A3C6E;color:#fff;padding:14px;text-align:center;font-weight:700";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too).";document.body.prepend(b)}}</script>
 </body></html>"""
 open(os.path.join(D, "index.html"), "w").write(page)
-urls = [BASE] + [BASE + d + "/" for d in ("christmas-coloring-pages", "christmas-gift-tags") if os.path.exists(os.path.join(H, "docs", d, "index.html"))]
-open(os.path.join(H, "docs", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n")
 print("tags page ok")

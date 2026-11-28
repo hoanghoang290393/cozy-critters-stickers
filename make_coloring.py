@@ -50,5 +50,4 @@ details{{border-bottom:1px dashed #b9cdbf;padding:.5em 0}}summary{{font-weight:7
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.style.cssText="position:sticky;top:0;background:#2F5D46;color:#fff;padding:14px;text-align:center;font-weight:700";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too).";document.body.prepend(b)}}</script>
 </body></html>"""
 open(os.path.join(D, "index.html"), "w").write(page)
-open(os.path.join(H, "docs", "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{BASE}</loc></url><url><loc>{URL}</loc></url></urlset>\n')
 print("coloring page ok", n)
