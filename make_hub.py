@@ -41,6 +41,7 @@ footer{{margin:3em 0 2em;font-size:.85rem;color:#7a6a5f}}</style></head><body><m
 {cards}
 {BUNDLE}
 <h2>Questions</h2>{''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)}
+<p><b>Make your own:</b> <a href="{BASE}bingo-card-generator/">free bingo card generator</a> – paste any words, print up to 100 unique cards.</p>
 <p>Also: <a href="{BASE}">Cozy Critters Christmas sticker pack</a> (24 printable + digital stickers, $4).</p>
 <footer>Cozy Critters by MacAppKit · Payments by Polar (merchant of record) · No cookies, no tracking.</footer></main></body></html>"""
 open(os.path.join(D, "index.html"), "w").write(page); print("hub ok")

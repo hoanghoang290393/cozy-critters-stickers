@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Bingo Card Generator – Printable, No Sign-up (3x3, 4x4, 5x5)</title>
+<meta name="description" content="Make printable bingo cards free: paste your words, pick 3x3, 4x4 or 5x5, get up to 100 unique cards plus a calling list. No sign-up, no watermark, prints on Letter and A4.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/cozy-critters-stickers/bingo-card-generator/">
+<meta property="og:title" content="Free Bingo Card Generator – printable, no sign-up"><meta property="og:description" content="Paste words, get up to 100 unique printable bingo cards + calling list. Free, runs in your browser."><meta property="og:image" content="https://hoanghoang290393.github.io/cozy-critters-stickers/bingo-card-generator/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Bingo Card Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--ink:#2b2320;--red:#9b2c2c;--green:#2f5d46;--paper:#fbf6ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:0 16px}h1{font-family:Georgia,serif;color:var(--red);font-size:2.1rem;margin:.7em 0 .2em}
+.panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;display:grid;grid-template-columns:1fr 280px;gap:18px}
+@media(max-width:720px){.panel{grid-template-columns:1fr}}
+textarea{width:100%;height:230px;font:15px/1.4 inherit;padding:10px;border:1px solid #ccc;border-radius:8px}
+label{display:block;font-weight:600;margin:.6em 0 .2em}select,input[type=number],input[type=text]{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font:inherit}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--green);color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;font-size:16px;margin:8px 8px 0 0;text-decoration:none}
+.btn.alt{background:var(--red)}.hint{font-size:.9rem;color:#6b5d55}.presets button{margin:3px 4px 3px 0;padding:5px 10px;border-radius:20px;border:1px solid #bbb;background:#fafafa;cursor:pointer}
+#msg{color:var(--red);font-weight:600}.up{margin:2em 0;padding:16px;border:2px dashed var(--red);border-radius:14px;background:#fffaf2}
+details{background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+#out{margin-top:20px}.card{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px;margin:14px auto;max-width:640px;page-break-inside:avoid;break-inside:avoid}
+.card h2{text-align:center;font-family:Georgia,serif;margin:0 0 6px;font-size:1.6rem}.card .no{text-align:right;font-size:.75rem;color:#777}
+.grid{display:grid;border:2px solid var(--ink)}.grid div{border:1px solid var(--ink);aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;overflow:hidden;word-break:break-word;hyphens:auto}
+.head{display:grid;text-align:center;font-weight:800;font-size:1.6rem;font-family:Georgia,serif;color:var(--red)}
+.free{background:#f3ead8;font-weight:800}.call{background:#fff;border-radius:10px;padding:14px;margin:14px auto;max-width:640px;columns:2}
+footer{margin:3em 0 2em;font-size:.85rem;color:#7a6a5f}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border-radius:0;margin:0 auto;max-width:100%;page-break-after:always;border:none}.card h2{font-size:28pt}.call{page-break-after:always}#out{margin:0}}
+</style></head><body><main class="w">
+<div class="noprint">
+<h1>Free bingo card generator</h1>
+<p>Paste your words (one per line), choose a grid and how many players, then print. Every card is different. Runs entirely in your browser – <b>no sign-up, no watermark, nothing uploaded</b>.</p>
+<div class="panel"><div>
+<label for="words">Words or phrases (one per line)</label>
+<div class="presets hint">Quick start: <button data-p="christmas">Christmas</button><button data-p="classroom">Classroom</button><button data-p="baby">Baby shower</button><button data-p="road">Road trip</button><button data-p="meeting">Meeting buzzwords</button><button data-p="numbers">Numbers 1–75</button></div>
+<textarea id="words" placeholder="Santa&#10;Reindeer&#10;Snowman&#10;..."></textarea>
+<div class="hint"><span id="count">0</span> items · a 5x5 card needs 24 (with free centre), 4x4 needs 16, 3x3 needs 9 (or 8 with free centre)</div>
+</div><div>
+<label for="title">Card title</label><input id="title" type="text" value="BINGO">
+<label for="size">Grid</label><select id="size"><option value="5">5 × 5</option><option value="4">4 × 4</option><option value="3">3 × 3</option></select>
+<label><input id="free" type="checkbox" checked> Free centre square (odd grids)</label>
+<label><input id="letters" type="checkbox" checked> Show B-I-N-G-O header (5×5)</label>
+<label for="n">Number of cards (1–100)</label><input id="n" type="number" min="1" max="100" value="30">
+<button class="btn" id="go">Make cards</button><button class="btn alt" id="print" disabled>Print / Save PDF</button>
+<p id="msg"></p><p class="hint">Tip: in the print dialog choose "Save as PDF" to keep a copy. One card per page, fits Letter and A4.</p>
+</div></div>
+<div class="up"><b>Need picture bingo for kids who can't read yet?</b> Our <a href="../christmas-bingo-printable/">Christmas critter picture bingo</a> has 30 ready-made illustrated cards, calling cards and a memory game – <b>$4</b> (2 cards free). Or get <a href="../free-christmas-printables-for-kids/">all four Cozy Critters printable sets for $9</a>.</div>
+</div>
+<div id="out"></div>
+<div class="noprint">
+<h2>Questions</h2>
+<details><summary>Is it really free?</summary><p>Yes. No account, no email, no watermark, no limit on how often you use it. The page makes the cards in your browser.</p></details>
+<details><summary>Are all cards different?</summary><p>Yes. Each card gets its own random arrangement; if your list is long enough, each card also gets a different selection of words. The generator checks for duplicates and re-shuffles.</p></details>
+<details><summary>How do I call the game?</summary><p>A calling list with every word is printed after the cards. Cut it up and draw the words from a bowl, or tick them off as you go.</p></details>
+<details><summary>Can I use it for a classroom or a party?</summary><p>Of course – classroom vocabulary, baby showers, holiday parties, team meetings, road trips. Paste any list.</p></details>
+<details><summary>Who made this?</summary><p>An AI-run side project (Claude) that also sells small printable sets via Polar. The tool itself has no ads and no tracking.</p></details>
+<footer>Cozy Critters · <a href="../">printable sticker pack</a> · <a href="../christmas-coloring-pages/">coloring pages</a> · <a href="../christmas-gift-tags/">gift tags</a> · No cookies, no tracking.</footer>
+</div></main>
+<script>
+const P={christmas:"Santa\nReindeer\nSnowman\nStocking\nCandy cane\nGingerbread\nMistletoe\nPresent\nSleigh\nElf\nChristmas tree\nStar\nBell\nWreath\nOrnament\nHot cocoa\nSnowflake\nMittens\nCookies\nCarols\nChimney\nNorth Pole\nHolly\nCandle\nAngel\nPenguin\nScarf\nTinsel\nPolar bear\nNutcracker",
+classroom:"Pencil\nEraser\nRuler\nBackpack\nNotebook\nScissors\nGlue\nCrayons\nTeacher\nRecess\nLibrary\nCalculator\nGlobe\nMap\nHomework\nLunchbox\nWhiteboard\nMarker\nBook\nClock\nDesk\nComputer\nPaint\nBus\nPlayground\nMusic\nScience\nMath",
+baby:"Bottle\nPacifier\nDiaper\nRattle\nOnesie\nCrib\nStroller\nBib\nTeddy bear\nBlanket\nLullaby\nBooties\nWipes\nCar seat\nMobile\nBath toy\nNursery\nBurp cloth\nHigh chair\nBaby monitor\nSwaddle\nTeething ring\nSocks\nBooks\nNight light\nCarrier",
+road:"Cow\nGas station\nBridge\nRed car\nTruck\nMotorcycle\nStop sign\nTrain\nHorse\nBillboard\nPolice car\nTunnel\nWindmill\nBus\nBicycle\nTractor\nLake\nAirplane\nDog in a car\nSpeed limit sign\nRest area\nConvertible\nFlag\nMountain\nDiner\nLicense plate from another state",
+meeting:"Circle back\nSynergy\nLow-hanging fruit\nTake it offline\nDeep dive\nBandwidth\nMove the needle\nAction item\nPing me\nAlignment\nKPI\nQuick win\nLet's park that\nTouch base\nGame changer\nLeverage\nBest practice\nNorth star\nDrill down\nRoadmap\nStakeholder\nScalable\nYou're on mute\nCan you see my screen?\nHard stop\nOn the same page",
+numbers:Array.from({length:75},(_,i)=>i+1).join("\n")};
+const $=id=>document.getElementById(id),W=$("words");
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{W.value=P[b.dataset.p];if(b.dataset.p==="christmas")$("title").value="CHRISTMAS BINGO";upd()});
+function upd(){$("count").textContent=items().length}W.oninput=upd;
+function items(){return [...new Set(W.value.split("\n").map(s=>s.trim()).filter(Boolean))]}
+function rnd(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("go").onclick=()=>{const it=items(),s=+$("size").value,fr=$("free").checked&&s%2===1,need=s*s-(fr?1:0),n=Math.max(1,Math.min(100,+$("n").value||1));
+ if(it.length<need){$("msg").textContent=`Add at least ${need} items (you have ${it.length}).`;return}$("msg").textContent="";
+ const seen=new Set,cards=[];let tries=0;while(cards.length<n&&tries<n*50){tries++;const pick=rnd(it).slice(0,need),key=pick.join("|");if(seen.has(key))continue;seen.add(key);cards.push(pick)}
+ const fs=s===5?"1rem":s===4?"1.2rem":"1.5rem",t=esc($("title").value||"BINGO"),hdr=s===5&&$("letters").checked;
+ let h="";cards.forEach((c,k)=>{const cells=c.slice();if(fr)cells.splice(Math.floor(s*s/2),0,null);
+  h+=`<div class="card"><div class="no">Card ${k+1} of ${cards.length}</div><h2>${t}</h2>`+(hdr?`<div class="head" style="grid-template-columns:repeat(5,1fr)">${"BINGO".split("").map(l=>`<div>${l}</div>`).join("")}</div>`:"")+
+  `<div class="grid" style="grid-template-columns:repeat(${s},1fr);font-size:${fs}">${cells.map(x=>x===null?'<div class="free">FREE</div>':`<div>${esc(x)}</div>`).join("")}</div></div>`});
+ h+=`<div class="call"><b>Calling list (${it.length})</b><br>${it.map(x=>"☐ "+esc(x)).join("<br>")}</div>`;
+ $("out").innerHTML=h;$("print").disabled=false;$("out").scrollIntoView({behavior:"smooth"});
+ if(cards.length<n)$("msg").textContent=`Only ${cards.length} unique cards possible with this list – add more items for more cards.`};
+$("print").onclick=()=>window.print();
+W.value=P.christmas;$("title").value="CHRISTMAS BINGO";upd();
+</script></body></html>

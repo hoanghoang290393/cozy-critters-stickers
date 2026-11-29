@@ -43,6 +43,7 @@ ol li{{margin:.3em 0}}details{{border-bottom:1px dashed #e6c9b8;padding:.5em 0}}
 <h2>Bonus: memory match</h2><img loading="lazy" src="img/memory.jpg" alt="Printable Christmas memory match game cards" width="850" height="1100" style="max-width:420px">
 <h2>Questions</h2>{''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)}
 {BUNDLE}
+<p>Want word bingo with your own list? Try the <a href="{BASE}bingo-card-generator/">free bingo card generator</a>.</p>
 <p style="margin-top:1.5em"><a class="btn" href="{BUY}">Get the full set – $4</a> <a class="btn ghost" href="{BASE}christmas-coloring-pages/">Coloring pages →</a> <a class="btn ghost" href="{BASE}christmas-gift-tags/">Gift tags →</a></p>
 <footer>Cozy Critters by MacAppKit · Payments by Polar (merchant of record) · No cookies, no tracking.</footer></main>
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.style.cssText="position:sticky;top:0;background:#2F5D46;color:#fff;padding:14px;text-align:center;font-weight:700";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too).";document.body.prepend(b)}}</script>
