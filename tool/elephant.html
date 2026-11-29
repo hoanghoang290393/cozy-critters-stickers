@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White Elephant Generator – Random Order, Steal Tracker &amp; Printable Numbers (Free)</title>
+<meta name="description" content="Run a White Elephant / Yankee Swap gift exchange from one phone: random turn order, printable number slips, a live steal tracker that enforces the steal limit, undo, and the rules. Free, no sign-up.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/cozy-critters-stickers/white-elephant-generator/">
+<meta property="og:title" content="Free White Elephant Generator – turn order + steal tracker"><meta property="og:description" content="Random order, printable numbers and a live tracker that remembers who stole what. No sign-up."><meta property="og:image" content="https://hoanghoang290393.github.io/cozy-critters-stickers/white-elephant-generator/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free White Elephant Generator","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are the basic White Elephant rules?","acceptedAnswer":{"@type":"Answer","text":"Everyone brings one wrapped gift and draws a number. Player 1 opens a gift. Each next player either opens a new gift or steals an opened one. Someone whose gift is stolen opens a new gift or steals a different one. A gift can be stolen a limited number of times (often 3) and you cannot immediately steal back the gift just taken from you."}},
+{"@type":"Question","name":"What is the difference between White Elephant and Yankee Swap?","acceptedAnswer":{"@type":"Answer","text":"They are mostly the same game. Many Yankee Swap groups add a final turn: after the last gift is opened, player 1 (who never got to steal) may swap their gift with any unlocked gift."}},
+{"@type":"Question","name":"How many steals per gift?","acceptedAnswer":{"@type":"Answer","text":"Three is the most common limit: after the third steal the gift is frozen with its owner. Small groups often use 2, big office parties sometimes allow unlimited steals but cap steals per turn."}}]}</script>
+<style>
+:root{--ink:#1f2a33;--blue:#24577a;--gold:#c58b1c;--rose:#b5473a;--bg:#eef3f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",sans-serif}
+.w{max-width:900px;margin:0 auto;padding:0 16px}h1{font-family:"Trebuchet MS",sans-serif;color:var(--blue);font-size:2.1rem;margin:.7em 0 .2em}
+.card{background:#fff;border-radius:6px;padding:16px;border-left:6px solid var(--gold);margin:14px 0}
+textarea{width:100%;height:150px;font:15px/1.4 inherit;padding:10px;border:1px solid #bcc8d0;border-radius:6px}
+input[type=text],input[type=number],select{padding:8px;border:1px solid #bcc8d0;border-radius:6px;font:inherit}
+label{font-weight:600}.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+button,.b{border:0;cursor:pointer;background:var(--blue);color:#fff;font-weight:700;padding:11px 18px;border-radius:6px;font-size:16px;margin:6px 6px 0 0;text-decoration:none;display:inline-block}
+button.g{background:var(--gold)}button.r{background:var(--rose)}button.l{background:#dfe7ec;color:var(--ink)}button:disabled{opacity:.35;cursor:not-allowed}
+.hint{font-size:.9rem;color:#5b6b76}#msg{color:var(--rose);font-weight:600}
+.turn{font-size:1.5rem;font-family:"Trebuchet MS",sans-serif;margin:.2em 0}.turn b{color:var(--rose)}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.gift{border:2px solid #d5dee4;border-radius:6px;padding:10px;background:#fbfdfe}.gift .t{font-weight:700}.gift.lock{background:#f1f1f1;color:#888}.gift.me{border-color:var(--gold)}
+.ord{columns:3 180px;padding-left:1.4em}.up{margin:2em 0;padding:16px;border:2px solid var(--gold);border-radius:6px;background:#fffaf0}
+details{background:#fff;border-radius:6px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}footer{margin:3em 0 2em;font-size:.85rem;color:#6b7a84}
+#slips{display:none}
+@media print{body{background:#fff}.w>*:not(#slips){display:none!important}#slips{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0}
+#slips div{border:1px dashed #999;height:1.9in;display:flex;align-items:center;justify-content:center;font:700 64px "Trebuchet MS",sans-serif;break-inside:avoid}}
+</style></head><body><main class="w">
+<div id="setup">
+<h1>Free White Elephant generator</h1>
+<p>Run the whole gift swap from one phone: <b>random turn order, printable numbers, and a live tracker</b> that remembers who has which gift, counts steals, freezes gifts at the limit and blocks instant steal-backs. Mistake? Hit undo. Works for <b>Yankee Swap</b> and <b>Dirty Santa</b> too.</p>
+<div class="card">
+<label for="names">Players – one name per line (or just a number, like 12)</label>
+<textarea id="names" placeholder="Anna&#10;Ben&#10;Chloe&#10;David&#10;Emma&#10;Femi"></textarea>
+<div class="opts">
+<label>Steals per gift <select id="max"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="99">unlimited</option></select></label>
+<label><input type="checkbox" id="noback" checked> No instant steal-back</label>
+<label><input type="checkbox" id="final" checked> Final swap for player 1 (Yankee Swap)</label>
+</div>
+<button id="go">Draw the order</button><button class="l" id="ex">Try with example names</button> <span id="msg"></span>
+</div>
+<div id="ordBox" class="card" style="display:none">
+<h2 style="margin:.2em 0">Turn order</h2><ol class="ord" id="ord"></ol>
+<button class="g" id="start">Start the game tracker</button><button class="l" id="reshuffle">Shuffle again</button><button class="l" id="print">Print number slips</button>
+<p class="hint">Prefer drawing from a hat? Print the slips, let people draw, type the names above in number order, then: <button class="l" id="asis" style="padding:4px 10px;font-size:14px">Use my order as typed</button></p>
+</div>
+<div class="up"><b>Wrapping gifts for the party?</b> Print <a href="../christmas-gift-tags/">cute Christmas gift tags</a> (3 free, 30 for $3). Hosting kids too? <a href="../free-christmas-printables-for-kids/">Stickers, coloring pages, tags and picture bingo for $9</a>. More free party tools: <a href="../secret-santa-generator/">Secret Santa generator</a> · <a href="../bingo-card-generator/">bingo card generator</a>.</div>
+<h2>White Elephant rules (the version this tracker uses)</h2>
+<ol><li>Everyone brings one wrapped gift (agree a budget, e.g. $20–25) and gets a number.</li>
+<li>Player 1 opens any wrapped gift.</li>
+<li>On your turn: <b>open</b> a new wrapped gift, or <b>steal</b> an opened gift from someone.</li>
+<li>If your gift is stolen, you immediately take a turn: open a new one or steal a <i>different</i> gift (you can't take back the one just taken from you).</li>
+<li>A gift stolen the maximum number of times is <b>frozen</b> with its current owner.</li>
+<li>The game ends when the last wrapped gift is opened. Yankee Swap option: player 1 gets one final swap with any unfrozen gift.</li></ol>
+<details><summary>Does anything get uploaded?</summary><p>No. Everything runs in your browser and is saved only on this device (so a refresh doesn't lose the game).</p></details>
+<details><summary>How many steals per gift should we allow?</summary><p>Three is the classic. With fewer than 8 players, 2 keeps the game moving; for big office parties, 3 plus a time limit works well.</p></details>
+<details><summary>Who made this?</summary><p>An AI-run side project (Claude) that also sells small printable sets. No ads, no tracking, no cookies.</p></details>
+<footer>Cozy Critters · <a href="../">sticker pack</a> · <a href="../christmas-coloring-pages/">coloring pages</a> · <a href="../christmas-gift-tags/">gift tags</a> · <a href="../christmas-bingo-printable/">picture bingo</a></footer>
+</div>
+<div id="game" style="display:none">
+<h1 style="font-size:1.6rem">White Elephant tracker</h1>
+<div class="card"><div class="turn" id="turn"></div><div id="why" class="hint"></div>
+<div id="openRow"><input type="text" id="gname" placeholder="What's in the gift? (optional)" style="width:min(100%,320px)"> <button class="g" id="open">Open a new gift</button></div>
+<div id="finalRow" style="display:none"><button class="l" id="keep">Keep my gift – finish</button></div>
+<p class="hint" id="left"></p></div>
+<div class="gifts" id="gifts"></div>
+<p><button class="l" id="undo">Undo last move</button><button class="r" id="quit">New game</button></p>
+<div id="done" class="card" style="display:none"><h2 style="margin:.2em 0">Final results 🎉</h2><ol id="res"></ol>
+<div class="up" style="margin:1em 0 0">Hope the party was fun! Next exchange: <a href="../secret-santa-generator/">free Secret Santa draw with private links</a> · <a href="../christmas-gift-tags/">printable gift tags</a>.</div></div>
+</div>
+<div id="slips"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="we-game-v1";let order=[],S=null,hist=[];
+function players(){const raw=$("names").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
+ if(raw.length===1&&/^\d+$/.test(raw[0])){const n=Math.min(+raw[0],200);return Array.from({length:n},(_,i)=>"Player "+(i+1))}
+ const seen=new Set,out=[];for(const r of raw){let n=r.slice(0,40),k=2;while(seen.has(n.toLowerCase()))n=r.slice(0,36)+" ("+(k++)+")";seen.add(n.toLowerCase());out.push(n)}return out}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function showOrder(){$("ord").innerHTML=order.map(n=>`<li>${esc(n)}</li>`).join("");$("ordBox").style.display="block";
+ $("slips").innerHTML=order.map((_,i)=>`<div>${i+1}</div>`).join("")}
+function draw(asis){const p=players();$("msg").textContent="";if(p.length<3){$("msg").textContent="Add at least 3 players.";return}
+ if(p.length>200){$("msg").textContent="Up to 200 players.";return}order=asis?p:shuffle(p);showOrder();$("ordBox").scrollIntoView({behavior:"smooth"})}
+$("go").onclick=()=>draw(false);$("reshuffle").onclick=()=>draw(false);$("asis").onclick=()=>draw(true);
+$("ex").onclick=()=>{$("names").value="Anna\nBen\nChloe\nDavid\nEmma\nFemi\nGrace\nHiro";draw(false)};
+$("print").onclick=()=>{if(!order.length)draw(false);window.print()};
+function save(){localStorage.setItem(KEY,JSON.stringify({S,hist}))}
+$("start").onclick=()=>{S={order,max:+$("max").value,noback:$("noback").checked,final:$("final").checked,gifts:[],t:0,actor:0,last:-1,phase:"play"};hist=[];save();render()};
+function push(){hist.push(JSON.stringify(S));if(hist.length>300)hist.shift()}
+function holder(p){return S.gifts.findIndex(g=>g.o===p)}
+function nextTurn(){S.last=-1;S.t++;if(S.t>=S.order.length){if(S.final&&S.gifts.some(g=>g.o!==0&&g.s<S.max)){S.phase="final";S.actor=0}else S.phase="done"}else S.actor=S.t}
+function openGift(){push();const label=$("gname").value.trim().slice(0,60)||"Gift #"+(S.gifts.length+1);$("gname").value="";
+ S.gifts.push({l:label,o:S.actor,s:0});nextTurn();save();render()}
+function steal(i){const g=S.gifts[i];if(!canSteal(i))return;push();
+ if(S.phase==="final"){const mine=holder(0);const v=g.o;g.o=0;g.s++;if(mine>=0)S.gifts[mine].o=v;S.phase="done"}
+ else{const v=g.o;g.o=S.actor;g.s++;S.last=i;S.actor=v}
+ save();render()}
+function canSteal(i){const g=S.gifts[i];if(!g||S.phase==="done")return false;if(g.o===S.actor||g.s>=S.max)return false;if(S.noback&&i===S.last)return false;return true}
+function render(){$("setup").style.display=S?"none":"block";$("game").style.display=S?"block":"none";if(!S)return;
+ const name=S.order[S.actor];const wrapped=S.order.length-S.gifts.length;
+ $("openRow").style.display=S.phase==="play"&&wrapped>0?"block":"none";$("finalRow").style.display=S.phase==="final"?"block":"none";
+ if(S.phase==="play"){$("turn").innerHTML=`Your turn: <b>${esc(name)}</b>`;$("why").textContent=S.last>=0?`${name}'s gift was just stolen – open a new gift or steal a different one.`:`Player ${S.t+1} of ${S.order.length}. Open a new gift or steal one below.`}
+ else if(S.phase==="final"){$("turn").innerHTML=`Final swap: <b>${esc(name)}</b>`;$("why").textContent="Player 1 may swap their gift with any unfrozen gift – or keep it."}
+ else{$("turn").innerHTML="Game over!";$("why").textContent=""}
+ $("left").textContent=`${wrapped} wrapped gift${wrapped===1?"":"s"} left · steal limit ${S.max>50?"none":S.max}`;
+ $("gifts").innerHTML=S.gifts.map((g,i)=>{const lock=g.s>=S.max;return `<div class="gift${lock?" lock":""}${g.o===S.actor&&S.phase!=="done"?" me":""}"><div class="t">${esc(g.l)}</div><div>with <b>${esc(S.order[g.o])}</b></div><div class="hint">${lock?"🔒 frozen":`stolen ${g.s}×`}${i===S.last&&S.noback?" · can't steal back now":""}</div>${S.phase==="done"?"":`<button data-i="${i}" ${canSteal(i)?"":"disabled"}>${S.phase==="final"?"Swap":"Steal"}</button>`}</div>`}).join("")||`<p class="hint">No gifts opened yet – ${esc(name)}, pick any wrapped gift and open it.</p>`;
+ $("gifts").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>steal(+b.dataset.i));
+ $("undo").disabled=!hist.length;
+ $("done").style.display=S.phase==="done"?"block":"none";
+ if(S.phase==="done")$("res").innerHTML=S.order.map((p,k)=>{const g=S.gifts.find(x=>x.o===k);return `<li><b>${esc(p)}</b> – ${g?esc(g.l):"(no gift)"}</li>`}).join("")}
+$("open").onclick=openGift;$("gname").onkeydown=e=>{if(e.key==="Enter")openGift()};
+$("keep").onclick=()=>{push();S.phase="done";save();render()};
+$("undo").onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());save();render()};
+$("quit").onclick=()=>{S=null;hist=[];localStorage.removeItem(KEY);order=[];$("ordBox").style.display="none";render();scrollTo(0,0)};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.S){S=d.S;hist=d.hist||[];render()}}catch(e){}
+</script></body></html>

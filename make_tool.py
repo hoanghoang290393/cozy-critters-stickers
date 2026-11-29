@@ -26,3 +26,16 @@ for i, (n, col) in enumerate([("Anna", (162, 59, 42)), ("Ben", (47, 93, 70)), ("
     d.rectangle([x + 85, 330, x + 105, 520], fill=(255, 255, 255)); d.rectangle([x, 410, x + 190, 430], fill=(255, 255, 255))
     d.text((x + 95, 560), n, font=F(34), fill=(43, 35, 32), anchor="mm")
 c.save(os.path.join(D2, "og.jpg"), quality=88); print("santa ok")
+
+D3 = os.path.join(H, "docs", "white-elephant-generator"); os.makedirs(D3, exist_ok=True)
+shutil.copy(os.path.join(H, "tool", "elephant.html"), os.path.join(D3, "index.html"))
+T = lambda s: ImageFont.truetype("/System/Library/Fonts/Supplemental/Trebuchet MS Bold.ttf", s)
+c = Image.new("RGB", (1200, 630), (238, 243, 246)); d = ImageDraw.Draw(c)
+d.text((600, 130), "Free White Elephant Generator", font=T(68), fill=(36, 87, 122), anchor="mm")
+d.text((600, 215), "random order · steal tracker · printable numbers", font=T(36), fill=(197, 139, 28), anchor="mm")
+for i, (lab, own, st) in enumerate([("Candle set", "Anna", "stolen 2x"), ("Mini drone", "Ben", "frozen"), ("Cozy socks", "Chloe", "stolen 0x")]):
+    x = 120 + i * 330; d.rounded_rectangle([x, 290, x + 300, 520], 10, fill=(255, 255, 255), outline=(197, 139, 28), width=5)
+    d.text((x + 150, 345), lab, font=T(38), fill=(31, 42, 51), anchor="mm")
+    d.text((x + 150, 405), "with " + own, font=T(30), fill=(91, 107, 118), anchor="mm")
+    d.text((x + 150, 465), st, font=T(30), fill=(181, 71, 58), anchor="mm")
+c.save(os.path.join(D3, "og.jpg"), quality=88); print("elephant ok")
