@@ -1,6 +1,6 @@
 """Shared 'all 4 sets' bundle box (BUY5) inserted on every page."""
 import os, shutil
-BASE = "https://hoanghoang290393.github.io/cozy-critters-stickers/"
+BASE = "https://cozy.macappkit.com/"
 H = os.path.dirname(os.path.abspath(__file__))
 B5 = os.environ.get("BUY5", "")
 if B5:

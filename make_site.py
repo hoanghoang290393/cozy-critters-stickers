@@ -1,7 +1,7 @@
 """Sales page for the Cozy Critters Christmas Sticker Pack. BUY is filled in after the Polar checkout link exists."""
 from bundle import BUNDLE
 import html, json, os, shutil
-BASE = "https://hoanghoang290393.github.io/cozy-critters-stickers/"
+BASE = "https://cozy.macappkit.com/"
 BUY = os.environ.get("BUY", "#")
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "docs"); P = os.path.join(H, "..")
 meta = json.load(open(os.path.join(P, "meta.json")))
@@ -35,7 +35,7 @@ details{{border-bottom:1px dashed #D9BFA3;padding:.5em 0}}summary{{font-weight:7
 <img src="img/hero.jpg" alt="Six of the Christmas animal stickers" width="1350" height="930">
 <h2>Every sticker in the pack</h2><img loading="lazy" src="img/all.jpg" alt="All stickers in the pack">
 <h2>Printable sheet</h2><img loading="lazy" src="img/sheet.jpg" alt="Printable sticker sheet, US Letter" style="max-width:420px">
-<h2>More cozy critters</h2><p>Same characters as <a href="christmas-coloring-pages/">printable coloring pages for kids</a> (one page free), <a href="christmas-gift-tags/">printable gift tags</a> (3 tags free) and <a href="christmas-bingo-printable/">Christmas picture bingo</a> (2 cards free). Free tools: <a href="bingo-card-generator/">bingo card generator</a>, <a href="secret-santa-generator/">Secret Santa generator</a>, <a href="white-elephant-generator/">White Elephant generator</a>. Free games for kids and family night: <a href="https://hoanghoang290393.github.io/pocketfair/">Pocketfair</a>. All free samples in one place: <a href="free-christmas-printables-for-kids/">free Christmas printables for kids</a>.</p>
+<h2>More cozy critters</h2><p>Same characters as <a href="christmas-coloring-pages/">printable coloring pages for kids</a> (one page free), <a href="christmas-gift-tags/">printable gift tags</a> (3 tags free) and <a href="christmas-bingo-printable/">Christmas picture bingo</a> (2 cards free). Free tools: <a href="bingo-card-generator/">bingo card generator</a>, <a href="secret-santa-generator/">Secret Santa generator</a>, <a href="white-elephant-generator/">White Elephant generator</a>. Free games for kids and family night: <a href="https://play.macappkit.com/">Pocketfair</a>. All free samples in one place: <a href="free-christmas-printables-for-kids/">free Christmas printables for kids</a>.</p>
 <h2>Questions</h2>{''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)}
 {BUNDLE}
 <p style="margin-top:1.5em"><a class="btn" href="{BUY}">Download the pack – $4</a></p>

@@ -2,7 +2,7 @@
 from bundle import BUNDLE
 import html, json, os, shutil, glob
 from PIL import Image
-BASE = "https://hoanghoang290393.github.io/cozy-critters-stickers/"
+BASE = "https://cozy.macappkit.com/"
 URL = BASE + "christmas-coloring-pages/"
 BUY = os.environ.get("BUY2", "#"); STICK = BASE
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "docs", "christmas-coloring-pages"); CB = os.path.join(H, "..", "color", "build")
