@@ -15,3 +15,14 @@ for i in range(3):
         d.rectangle([x, y, x + s, y + s * 0.9], outline=(43, 35, 32), width=4, fill=(243, 234, 216) if w == "FREE" else (255, 255, 255))
         d.text((x + s / 2, y + s * 0.45), w, font=F(30), fill=(43, 35, 32), anchor="mm")
 c.save(os.path.join(D, "og.jpg"), quality=88); print("tool ok")
+
+D2 = os.path.join(H, "docs", "secret-santa-generator"); os.makedirs(D2, exist_ok=True)
+shutil.copy(os.path.join(H, "tool", "santa.html"), os.path.join(D2, "index.html"))
+c = Image.new("RGB", (1200, 630), (247, 241, 230)); d = ImageDraw.Draw(c)
+d.text((600, 150), "Free Secret Santa Generator", font=F(70), fill=(162, 59, 42), anchor="mm")
+d.text((600, 240), "no sign-up · no emails · one private link per person", font=ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34), fill=(47, 93, 70), anchor="mm")
+for i, (n, col) in enumerate([("Anna", (162, 59, 42)), ("Ben", (47, 93, 70)), ("Chloe", (90, 60, 110)), ("David", (180, 120, 40))]):
+    x = 165 + i * 230; d.rounded_rectangle([x, 330, x + 190, 520], 24, fill=col)
+    d.rectangle([x + 85, 330, x + 105, 520], fill=(255, 255, 255)); d.rectangle([x, 410, x + 190, 430], fill=(255, 255, 255))
+    d.text((x + 95, 560), n, font=F(34), fill=(43, 35, 32), anchor="mm")
+c.save(os.path.join(D2, "og.jpg"), quality=88); print("santa ok")

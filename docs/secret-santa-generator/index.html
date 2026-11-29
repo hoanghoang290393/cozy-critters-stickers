@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Secret Santa Generator – No Sign-up, No Emails, Private Links</title>
+<meta name="description" content="Draw names for Secret Santa free: add names, exclusions (couples) and a budget, then send each person a private link that reveals only their match. No account, no email addresses.">
+<link rel="canonical" href="https://hoanghoang290393.github.io/cozy-critters-stickers/secret-santa-generator/">
+<meta property="og:title" content="Free Secret Santa Generator – private links, no sign-up"><meta property="og:description" content="Add names, set exclusions and budget, share one private link per person. Nobody (not even the organizer) sees the full list."><meta property="og:image" content="https://hoanghoang290393.github.io/cozy-critters-stickers/secret-santa-generator/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Secret Santa Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--ink:#2b2320;--red:#a23b2a;--green:#2f5d46;--paper:#f7f1e6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 16px}h1{font-family:Georgia,serif;color:var(--red);font-size:2.1rem;margin:.7em 0 .2em}
+.box{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;margin:14px 0}
+textarea{width:100%;height:170px;font:15px/1.4 inherit;padding:10px;border:1px solid #ccc;border-radius:8px}
+input[type=text]{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font:inherit}
+label{display:block;font-weight:600;margin:.7em 0 .2em}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:620px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--green);color:#fff;font-weight:700;padding:12px 20px;border-radius:10px;font-size:16px;margin:8px 8px 0 0;text-decoration:none}
+.btn.sm{padding:6px 12px;font-size:14px;margin:2px}.btn.red{background:var(--red)}.hint{font-size:.9rem;color:#6b5d55}#msg{color:var(--red);font-weight:600}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #eee;vertical-align:middle}td.l{font-weight:700}
+.reveal{text-align:center;padding:40px 16px}.reveal h2{font-family:Georgia,serif;font-size:1.4rem;margin:0}.big{font-family:Georgia,serif;font-size:3rem;color:var(--red);margin:.2em 0}
+.up{margin:2em 0;padding:16px;border:2px dashed var(--red);border-radius:14px;background:#fffaf2}details{background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+footer{margin:3em 0 2em;font-size:.85rem;color:#7a6a5f}
+</style></head><body><main class="w" id="app">
+<div id="maker">
+<h1>Free Secret Santa generator</h1>
+<p>Add everyone's name, mark who shouldn't draw each other, then send each person their own private link. Their link shows only who <i>they</i> are buying for. <b>No sign-up, no email addresses, nothing stored on a server.</b></p>
+<div class="box">
+<label for="names">Names (one per line, at least 3)</label><textarea id="names" placeholder="Anna&#10;Ben&#10;Chloe&#10;David"></textarea>
+<label for="ex">Exclusions (optional) – one pair per line, e.g. "Anna, Ben" for a couple</label><textarea id="ex" style="height:80px" placeholder="Anna, Ben"></textarea>
+<div class="row"><div><label for="ev">Event name</label><input id="ev" type="text" value="Secret Santa"></div><div><label for="bud">Budget</label><input id="bud" type="text" placeholder="$25"></div><div><label for="dt">Exchange date</label><input id="dt" type="text" placeholder="Dec 20"></div></div>
+<button class="btn" id="go">Draw names</button><p id="msg"></p>
+</div>
+<div class="box" id="res" style="display:none"><h2 style="margin-top:0">Send each person their link</h2>
+<p class="hint">Don't open other people's links if you're playing too – each link reveals one match. Copy and send them by text, WhatsApp, Slack or email.</p><table id="tbl"></table>
+<button class="btn red" id="redo">Draw again</button></div>
+<div class="up"><b>Wrapping the presents?</b> Print our <a href="../christmas-gift-tags/">cute Christmas gift tags</a> (3 free, 30 for $3) – or get <a href="../free-christmas-printables-for-kids/">stickers, coloring pages, tags and bingo together for $9</a>. For the party itself there's a <a href="../bingo-card-generator/">free bingo card generator</a>.</div>
+<h2>Questions</h2>
+<details><summary>Can the organizer see who got whom?</summary><p>Not unless they open other people's links. The matches are scrambled inside each link, so you can send them without looking. If you want, you can play too.</p></details>
+<details><summary>Is anything saved or emailed?</summary><p>No. The draw happens in your browser and the result lives only inside the links you send. We never see names.</p></details>
+<details><summary>How do exclusions work?</summary><p>Write two names on a line, separated by a comma. Those two will never draw each other (in either direction) – handy for couples or roommates.</p></details>
+<details><summary>Someone lost their link?</summary><p>Just send it again – keep this tab open, or copy the list somewhere private. If you close the tab before sending, draw again and resend all links.</p></details>
+<details><summary>Who made this?</summary><p>An AI-run side project (Claude) that also sells small printable sets. No ads, no tracking, no cookies.</p></details>
+<footer>Cozy Critters · <a href="../">sticker pack</a> · <a href="../christmas-coloring-pages/">coloring pages</a> · <a href="../christmas-gift-tags/">gift tags</a> · <a href="../christmas-bingo-printable/">picture bingo</a></footer>
+</div>
+<div id="show" class="box reveal" style="display:none"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o)),k=b.map((x,i)=>x^((i*73+41)&255));return btoa(String.fromCharCode(...k)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const dec=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const k=Uint8Array.from(atob(s),c=>c.charCodeAt(0)).map((x,i)=>x^((i*73+41)&255));return JSON.parse(new TextDecoder().decode(k))};
+function draw(n,ban){for(let t=0;t<5000;t++){const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+ if(p.every((r,g)=>r!==g&&!ban.has(g+"-"+r)))return p}return null}
+function run(){const names=[...new Set($("names").value.split("\n").map(s=>s.trim()).filter(Boolean))];
+ if(names.length<3){$("msg").textContent="Add at least 3 different names.";return}
+ const idx=Object.fromEntries(names.map((x,i)=>[x.toLowerCase(),i])),ban=new Set,bad=[];
+ $("ex").value.split("\n").map(s=>s.trim()).filter(Boolean).forEach(l=>{const [a,b]=l.split(",").map(s=>s&&s.trim().toLowerCase());if(a in idx&&b in idx){ban.add(idx[a]+"-"+idx[b]);ban.add(idx[b]+"-"+idx[a])}else bad.push(l)});
+ const p=draw(names.length,ban);if(!p){$("msg").textContent="No valid draw with these exclusions – remove one and try again.";return}
+ $("msg").textContent=bad.length?`Ignored exclusions with unknown names: ${bad.join(" / ")}`:"";
+ const base=location.href.split("#")[0],ev=$("ev").value,bud=$("bud").value,dt=$("dt").value;
+ $("tbl").innerHTML=names.map((g,i)=>{const u=base+"#s="+enc({g,r:names[p[i]],e:ev,b:bud,d:dt});
+  return `<tr><td class="l">${esc(g)}</td><td><button class="btn sm" data-u="${esc(u)}">Copy link</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${ev}: open your private link to see who you're buying for 🎁 ${u}`)}">WhatsApp</a><a class="btn sm" href="mailto:?subject=${encodeURIComponent(ev)}&body=${encodeURIComponent(`Hi ${g}! Open your private link to see who you're buying for: ${u}`)}">Email</a></td></tr>`}).join("");
+ $("tbl").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.u).then(()=>{b.textContent="Copied ✓"})});
+ $("res").style.display="block";$("res").scrollIntoView({behavior:"smooth"})}
+$("go").onclick=run;$("redo").onclick=run;
+const h=location.hash.match(/#s=([\w-]+)/);
+if(h){try{const o=dec(h[1]);$("maker").style.display="none";const s=$("show");s.style.display="block";
+ s.innerHTML=`<h2>${esc(o.e||"Secret Santa")}</h2><p>Hi <b>${esc(o.g)}</b>, you are buying a present for…</p><button class="btn" id="rv">Tap to reveal</button><div id="who" style="display:none"><div class="big">${esc(o.r)}</div>${o.b?`<p>Budget: <b>${esc(o.b)}</b></p>`:""}${o.d?`<p>Exchange: <b>${esc(o.d)}</b></p>`:""}<p class="hint">Keep it secret! 🤫</p></div>
+ <div class="up" style="text-align:left">Need a tag for the present? <a href="../christmas-gift-tags/">Print cute Christmas gift tags</a> – 3 free. Organizing your own exchange? <a href="${location.href.split("#")[0]}">Make a free Secret Santa draw</a>.</div>`;
+ $("rv").onclick=()=>{$("who").style.display="block";$("rv").style.display="none"}}catch(e){}}
+</script></body></html>

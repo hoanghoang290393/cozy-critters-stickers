@@ -42,6 +42,7 @@ details{{border-bottom:1px dashed #e0cfa8;padding:.5em 0}}summary{{font-weight:7
 <h2>Both tag styles</h2><img loading="lazy" src="img/all.jpg" alt="Christmas gift tags in To/From and Merry Christmas styles" width="{aw}" height="{ah}">
 <h2>Questions</h2>{''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in faq)}
 {BUNDLE}
+<p>Organizing a gift exchange? Use the <a href="{BASE}secret-santa-generator/">free Secret Santa generator</a>.</p>
 <p style="margin-top:1.5em"><a class="btn" href="{BUY}">Get all 30 tags – $3</a> <a class="btn ghost" href="{BASE}">Matching stickers →</a> <a class="btn ghost" href="{BASE}christmas-coloring-pages/">Coloring pages →</a></p>
 <footer>Cozy Critters by MacAppKit · Payments by Polar (merchant of record) · No cookies, no tracking.</footer></main>
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.style.cssText="position:sticky;top:0;background:#5A3C6E;color:#fff;padding:14px;text-align:center;font-weight:700";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too).";document.body.prepend(b)}}</script>
